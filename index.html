@@ -250,7 +250,22 @@
             <h2 class="section-title">Фотогалерея</h2>
             <p class="section-description">Спогади, що залишаться назавжди в наших серцях</p>
             
-            <div class="gallery-grid">
+            <!-- Mobile Slider Navigation -->
+            <div class="gallery-nav">
+                <button class="gallery-nav-btn gallery-prev" onclick="moveGallerySlide(-1)" aria-label="Попереднє фото">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button class="gallery-nav-btn gallery-next" onclick="moveGallerySlide(1)" aria-label="Наступне фото">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="gallery-slider-wrapper">
+                <div class="gallery-grid">
                 <div class="gallery-item" onclick="openLightbox(0)">
                     <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&q=80" alt="Військова служба">
                 </div>
@@ -276,6 +291,10 @@
                     <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=800&q=80" alt="З друзями">
                 </div>
             </div>
+            </div>
+            
+            <!-- Slider Dots Indicator -->
+            <div class="gallery-dots" id="gallery-dots"></div>
         </div>
 
         <!-- Lightbox -->

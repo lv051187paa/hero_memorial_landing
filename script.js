@@ -137,3 +137,113 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// Gallery Slider Functionality
+let currentSlide = 0;
+let touchStartX = 0;
+let touchEndX = 0;
+
+function initGallerySlider() {
+    const galleryGrid = document.querySelector('.gallery-grid');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const dotsContainer = document.getElementById('gallery-dots');
+    
+    if (!galleryGrid || !galleryItems.length || !dotsContainer) return;
+    
+    // Create dots
+    galleryItems.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'gallery-dot';
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    
+    // Touch events for swipe
+    galleryGrid.addEventListener('touchstart', handleTouchStart, { passive: true });
+    galleryGrid.addEventListener('touchend', handleTouchEnd, { passive: true });
+    
+    updateSlider();
+}
+
+function moveGallerySlide(direction) {
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    currentSlide += direction;
+    
+    if (currentSlide < 0) {
+        currentSlide = galleryItems.length - 1;
+    } else if (currentSlide >= galleryItems.length) {
+        currentSlide = 0;
+    }
+    
+    updateSlider();
+}
+
+function goToSlide(index) {
+    currentSlide = index;
+    updateSlider();
+}
+
+function updateSlider() {
+    const galleryGrid = document.querySelector('.gallery-grid');
+    const galleryWrapper = document.querySelector('.gallery-slider-wrapper');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const dots = document.querySelectorAll('.gallery-dot');
+    
+    if (!galleryGrid || !galleryWrapper) return;
+    
+    // Only apply slider on mobile (< 640px)
+    if (window.innerWidth < 640) {
+        const offset = -currentSlide * 100;
+        galleryGrid.style.transform = `translateX(${offset}%)`;
+        
+        // Set adaptive height based on current slide
+        if (galleryItems[currentSlide]) {
+            const currentItem = galleryItems[currentSlide];
+            const currentHeight = currentItem.offsetHeight;
+            galleryWrapper.style.height = `${currentHeight}px`;
+        }
+        
+        // Update dots
+        dots.forEach((dot, index) => {
+            if (index === currentSlide) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    } else {
+        galleryGrid.style.transform = 'none';
+        galleryWrapper.style.height = 'auto';
+    }
+}
+
+function handleTouchStart(e) {
+    touchStartX = e.changedTouches[0].screenX;
+}
+
+function handleTouchEnd(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+}
+
+function handleSwipe() {
+    const swipeThreshold = 50;
+    const diff = touchStartX - touchEndX;
+    
+    if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+            // Swipe left - next slide
+            moveGallerySlide(1);
+        } else {
+            // Swipe right - previous slide
+            moveGallerySlide(-1);
+        }
+    }
+}
+
+// Initialize slider on page load
+document.addEventListener('DOMContentLoaded', initGallerySlider);
+
+// Reset slider on window resize
+window.addEventListener('resize', updateSlider);
