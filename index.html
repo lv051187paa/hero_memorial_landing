@@ -12,18 +12,69 @@
 <body>
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
+        <!-- Background Image with Overlay -->
         <div class="hero-background">
-            <img src="https://images.unsplash.com/photo-1569098644584-210bcd375b59?w=1920&q=80" alt="Герой України">
+            <!-- <img src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1920&q=80" alt="Background"> -->
             <div class="hero-overlay"></div>
         </div>
-        <div class="hero-content">
-            <h1 class="hero-title">Колесник Олександр Сергійович</h1>
-            <p class="hero-subtitle">Сержант • Позивний "Джин"</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="scrollToSection('biography')">Читати біографію</button>
-                <button class="btn btn-outline" onclick="scrollToSection('gallery')">Переглянути галерею</button>
+
+        <!-- Content Container -->
+        <div class="hero-container">
+            <div class="hero-layout">
+                
+                <!-- Portrait Photo Container -->
+                <div class="hero-photo-wrapper">
+                    <div class="hero-photo-container">
+                        <!-- Decorative frames -->
+                        <div class="hero-frame-1"></div>
+                        <div class="hero-frame-2"></div>
+                        
+                        <!-- Photo -->
+                        <div class="hero-photo-card">
+                            <img src="img/kolesnik_oleksandr.jpg" alt="Герой України" class="hero-photo">
+                            <div class="hero-photo-badge">
+                                <div class="hero-badge-content">
+                                    <div class="hero-badge-line"></div>
+                                    <span class="hero-badge-text">ГЕРОЙ УКРАЇНИ</span>
+                                    <div class="hero-badge-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="hero-text-wrapper">
+                    <div class="hero-text-content">
+                        <div>
+                            <p class="hero-label">Вічна пам'ять</p>
+                            <h1 class="hero-title">Колесник Олександр Сергійович</h1>
+                            <div class="hero-dates">
+                                <span>1992</span>
+                                <span class="hero-dates-separator">—</span>
+                                <span>2023</span>
+                            </div>
+                            <p class="hero-subtitle">Сержант • Позивний "Джин"</p>
+                        </div>
+
+                        <div class="hero-description-wrapper">
+                            <p class="hero-description">
+                                Героїчно загинув, захищаючи суверенітет і територіальну цілісність України. 
+                                Його мужність і самовідданість назавжди залишаться прикладом істинного патріотизму.
+                            </p>
+                            
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary" onclick="scrollToSection('biography')">Читати біографію</button>
+                                <button class="btn btn-outline" onclick="scrollToSection('gallery')">Переглянути галерею</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
+
+        <!-- Scroll Indicator -->
         <button class="scroll-indicator" onclick="scrollToSection('info')" aria-label="Прокрутити вниз">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="6 9 12 15 18 9"></polyline>
