@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Колесник Олександр Сергійович - Герой України</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1569098644584-210bcd375b59?w=1920&q=80" alt="Герой України">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Колесник Олександр Сергійович</h1>
+            <p class="hero-subtitle">Сержант • Позивний "Джин"</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('biography')">Читати біографію</button>
+                <button class="btn btn-outline" onclick="scrollToSection('gallery')">Переглянути галерею</button>
+            </div>
+        </div>
+        <button class="scroll-indicator" onclick="scrollToSection('info')" aria-label="Прокрутити вниз">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+    </section>
+
+    <!-- Personal Info Section -->
+    <section id="info" class="personal-info-section">
+        <div class="container">
+            <h2 class="section-title">Особиста інформація</h2>
+            <p class="section-description">
+                Сержант Олександр Колесник, позивний "Джин", народився 18 серпня 1992 року в м. Сєвєродонецьк, Луганської області. 
+                Після школи отримав професію зварювальника і працював на місцевій ТЕЦ. Він був дуже вправний у своїй справі, любив майструвати своїми руками, 
+                ремонтувати, захоплювався автомобілями. Саша мав багато друзів, був завжди відкритою і веселою людиною з міцним характером.
+            </p>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Дата народження</p>
+                        <p class="info-value">18 серпня 1992 року</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Дата загибелі</p>
+                        <p class="info-value">24 жовтня 2023 року</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Військова частина</p>
+                        <p class="info-value">БУАР в складі 59 ОМБр</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Місце народження</p>
+                        <p class="info-value">м. Сєвєродонецьк, Луганська область</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Місце поховання</p>
+                        <p class="info-value">Алея Слави, с. Чукалівка, Івано-Франківщина</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Військове звання</p>
+                        <p class="info-value">Сержант</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Biography Section -->
+    <section id="biography" class="media-biography-section">
+        <div class="container">
+            <!-- Video Section -->
+            <div class="video-container">
+                <h2 class="section-title">Спогади про героя</h2>
+                <div class="video-wrapper">
+                    <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/L70mCh4uaZM?si=0HjFZQ5cvr7fbB92" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+                </div>
+            </div>
+
+            <!-- Tabbed Content -->
+            <div class="tabs">
+                <div class="tabs-list">
+                    <button class="tab-trigger active" data-tab="life">Біографія</button>
+                    <button class="tab-trigger" data-tab="military">Військовий шлях</button>
+                </div>
+
+                <div class="tab-content active" id="life">
+                    <div class="prose">
+                        <h3>Життєвий шлях</h3>
+                        <p>
+                            Сержант Олександр Колесник, позивний "Джин", народився 18 серпня 1992 року в м. Сєвєродонецьк, Луганської області.
+                            Після школи отримав професію зварювальника в Сєвєродонецькому ВПУ N24 і працював на місцевій ТЕЦ. 
+                            Він був дуже вправний у своїй справі, любив майструвати своїми руками, ремонтувати, захоплювався автомобілями. 
+                            Саша мав багато друзів, був завжди відкритою і веселою людиною з міцним характером.
+                        </p>
+                        <blockquote>
+                            "Життя у мене тільки починається!"
+                        </blockquote>
+                        <p>
+                            В 2013-му році був призваний на строкову службу, під час несення якої було здійснено агресію Росії проти України. 
+                            Вже тоді він став на захист Батьківщини. Згодом підписав контракт, проходив службу в 53 ОМБр на посаді оператора БПАК.
+                        </p>
+                        <p>
+                            У грудні 2021 року демобілізувався, а з початком війни, в лютому 2022 вивіз сім'ю до Івано-Франківська. 
+                            У березні 2022 року вступив до лав Збройних Сил України у підрозділ БУАР в складі 59 ОМБр, де він обійняв посаду 
+                            головного сержанта командира відділення безпілотних авіаційних комплексів.
+                        </p>
+                        <p>
+                            Під час війни він знайшов своє кохання, яке надавало йому сил і жаги до життя. Олександр "Джин" Колесник загинув 
+                            24 жовтня 2023 року біля села Нетайлове Донецької області під час виконання бойового завдання, внаслідок осколкового поранення. 
+                            Залишились мама, брат, який теж боронить нашу землю. Саша назавжди залишиться в наших серцях усміхненим, сильним і живим. 
+                            Він поклав життя на захист найдорожчого що в нього було: родини і України. Герої не вмирають!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="military">
+                    <div class="prose">
+                        <h3>Військова служба</h3>
+                        <ul class="timeline">
+                            <li><strong>2013 рік:</strong> Призваний на строкову службу, під час якої почалася агресія Росії проти України</li>
+                            <li><strong>2013-2014 роки:</strong> Став на захист Батьківщини, підписав контракт</li>
+                            <li><strong>2014-2021 роки:</strong> Служба в 53 ОМБр на посаді оператора БПАК</li>
+                            <li><strong>Грудень 2021:</strong> Демобілізувався</li>
+                            <li><strong>Лютий 2022:</strong> З початком повномасштабної війни вивіз сім'ю до Івано-Франківська</li>
+                            <li><strong>Березень 2022:</strong> Вступив до лав ЗСУ у підрозділ БУАР в складі 59 ОМБр, головний сержант командира відділення безпілотних авіаційних комплексів</li>
+                            <li><strong>2022-2023 роки:</strong> Учасник оборони Миколаєва і деокупації частини Херсонщини, коригував вогонь артилерії, працював з FPV-дронами в районі Авдіївки</li>
+                            <li><strong>24 жовтня 2023 року:</strong> Загинув біля села Нетайлове Донецької області внаслідок осколкового поранення під час виконання бойового завдання</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="photo-gallery-section">
+        <div class="container-wide">
+            <h2 class="section-title">Фотогалерея</h2>
+            <p class="section-description">Спогади, що залишаться назавжди в наших серцях</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&q=80" alt="Військова служба">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="https://images.unsplash.com/photo-1484291470158-b8f8d608850d?w=800&q=80" alt="З побратимами">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80" alt="Сімейне фото">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80" alt="Молоді роки">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Навчання">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    <img src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=800&q=80" alt="В дорозі">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="https://images.unsplash.com/photo-1541271696563-3be2f555fc4e?w=800&q=80" alt="Відпочинок">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(7)">
+                    <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=800&q=80" alt="З друзями">
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox">
+            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрити">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <img id="lightbox-image" src="" alt="">
+        </div>
+    </section>
+
+    <!-- Tribute Cards Section -->
+    <section class="tribute-cards-section">
+        <div class="container-wide">
+            <h2 class="section-title">Слова пам'яті</h2>
+            <p class="section-description">Спогади родини та друзів</p>
+            
+            <div class="tribute-grid">
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Марина Коваленко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Марина Коваленко</h3>
+                            <p class="tribute-relation">Дружина</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Ти завжди будеш у моєму серці. Твоя відвага та любов до України надихають мене кожного дня."</p>
+                </div>
+
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Андрій Коваленко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Андрій Коваленко</h3>
+                            <p class="tribute-relation">Син</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Тату, я пишаюся тобою. Коли виросту, буду таким же сміливим захисником України."</p>
+                </div>
+
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Олена Коваленко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Олена Коваленко</h3>
+                            <p class="tribute-relation">Донька</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Тато, ти мій герой. Я розповім своїм дітям про твою мужність і самопожертву."</p>
+                </div>
+
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Петро Коваленко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Петро Коваленко</h3>
+                            <p class="tribute-relation">Батько</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Синку, я безмежно пишаюся тобою. Ти показав справжній характер українського воїна."</p>
+                </div>
+
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80" alt="Олена Іванівна Коваленко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Олена Іванівна Коваленко</h3>
+                            <p class="tribute-relation">Мати</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Мій хлопчик, вічна тобі пам'ять. Ти виконав свій обов'язок перед Батьківщиною."</p>
+                </div>
+
+                <div class="tribute-card">
+                    <div class="tribute-header">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="Дмитро Шевченко" class="tribute-avatar">
+                        <div>
+                            <h3 class="tribute-name">Дмитро Шевченко</h3>
+                            <p class="tribute-relation">Побратим</p>
+                        </div>
+                    </div>
+                    <p class="tribute-message">"Брате, ти врятував нам життя. Ми продовжимо боротьбу за вільну Україну у твоє ім'я."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-title">Вічна пам'ять Герою</p>
+                <p class="footer-name">Колесник Олександр Сергійович</p>
+                <p class="footer-subtitle">Позивний "Джин"</p>
+                <p class="footer-dates">1992 – 2023</p>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p class="footer-quote">"Доки в серцях живе пам'ять про героїв – вони не вмирають"</p>
+                <p class="footer-slogan">Слава Україні! Героям Слава!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top" onclick="scrollToTop()" aria-label="Прокрутити вгору">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
