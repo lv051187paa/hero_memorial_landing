@@ -30,41 +30,59 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Photo Gallery Lightbox
-const galleryImages = [
-    {
-        url: 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&q=80',
-        alt: 'Військова служба'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1484291470158-b8f8d608850d?w=800&q=80',
-        alt: 'З побратимами'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80',
-        alt: 'Сімейне фото'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80',
-        alt: 'Молоді роки'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80',
-        alt: 'Навчання'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=800&q=80',
-        alt: 'В дорозі'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1541271696563-3be2f555fc4e?w=800&q=80',
-        alt: 'Відпочинок'
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=800&q=80',
-        alt: 'З друзями'
-    }
+// Photo Gallery - Dynamic Loading
+let galleryImages = [];
+
+// List of image filenames in img/gallery folder
+// This array should be updated when adding/removing images
+const galleryImageFiles = [
+    'kolesnik_oleksandr.jpg',
+    '2.jpg',
+    '3.jpg',
+    '4.jpg',
+    '5.jpg',
+    '6.jpg',
+    '7.jpg',
+    '8.jpg'
 ];
+
+// Load gallery images dynamically
+function loadGalleryImages() {
+    const galleryGrid = document.getElementById('gallery-grid');
+    if (!galleryGrid) return;
+    
+    // Clear existing content
+    galleryGrid.innerHTML = '';
+    galleryImages = [];
+    
+    // Load images from the gallery folder
+    galleryImageFiles.forEach((filename, index) => {
+        const imagePath = `img/gallery/${filename}`;
+        const imageAlt = `Фото ${index + 1}`;
+        
+        // Add to galleryImages array
+        galleryImages.push({
+            url: imagePath,
+            alt: imageAlt
+        });
+        
+        // Create gallery item
+        const galleryItem = document.createElement('div');
+        galleryItem.className = 'gallery-item';
+        galleryItem.onclick = () => openLightbox(index);
+        
+        const img = document.createElement('img');
+        img.src = imagePath;
+        img.alt = imageAlt;
+        img.loading = 'lazy';
+        
+        galleryItem.appendChild(img);
+        galleryGrid.appendChild(galleryItem);
+    });
+    
+    // Initialize slider after images are loaded
+    initGallerySlider();
+}
 
 function openLightbox(index) {
     const lightbox = document.getElementById('lightbox');
@@ -150,6 +168,12 @@ function initGallerySlider() {
     
     if (!galleryGrid || !galleryItems.length || !dotsContainer) return;
     
+    // Clear existing dots
+    dotsContainer.innerHTML = '';
+    
+    // Reset current slide
+    currentSlide = 0;
+    
     // Create dots
     galleryItems.forEach((_, index) => {
         const dot = document.createElement('div');
@@ -158,6 +182,10 @@ function initGallerySlider() {
         dot.addEventListener('click', () => goToSlide(index));
         dotsContainer.appendChild(dot);
     });
+    
+    // Remove old touch listeners if they exist
+    galleryGrid.removeEventListener('touchstart', handleTouchStart);
+    galleryGrid.removeEventListener('touchend', handleTouchEnd);
     
     // Touch events for swipe
     galleryGrid.addEventListener('touchstart', handleTouchStart, { passive: true });
@@ -242,8 +270,10 @@ function handleSwipe() {
     }
 }
 
-// Initialize slider on page load
-document.addEventListener('DOMContentLoaded', initGallerySlider);
+// Initialize gallery and slider on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadGalleryImages();
+});
 
 // Reset slider on window resize
 window.addEventListener('resize', updateSlider);
