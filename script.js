@@ -9,129 +9,176 @@ function scrollToSection(sectionId) {
 // Tab functionality
 document.addEventListener('DOMContentLoaded', function() {
     const tabTriggers = document.querySelectorAll('.tab-trigger');
+    const tabSelect = document.getElementById('tab-select');
     
+    // Function to switch tabs
+    function switchTab(targetTab) {
+        // Remove active class from all triggers and contents
+        tabTriggers.forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Add active class to corresponding trigger and content
+        const targetTrigger = document.querySelector(`.tab-trigger[data-tab="${targetTab}"]`);
+        if (targetTrigger) {
+            targetTrigger.classList.add('active');
+        }
+        
+        const targetContent = document.getElementById(targetTab);
+        if (targetContent) {
+            targetContent.classList.add('active');
+        }
+        
+        // Update dropdown if exists
+        if (tabSelect) {
+            tabSelect.value = targetTab;
+        }
+    }
+    
+    // Desktop tab click handlers
     tabTriggers.forEach(trigger => {
         trigger.addEventListener('click', function() {
             const targetTab = this.getAttribute('data-tab');
-            
-            // Remove active class from all triggers and contents
-            tabTriggers.forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-            
-            // Add active class to clicked trigger and corresponding content
-            this.classList.add('active');
-            const targetContent = document.getElementById(targetTab);
-            if (targetContent) {
-                targetContent.classList.add('active');
-            }
+            switchTab(targetTab);
         });
     });
+    
+    // Mobile dropdown handler
+    if (tabSelect) {
+        tabSelect.addEventListener('change', function() {
+            switchTab(this.value);
+        });
+    }
 });
 
-// Photo Gallery - Dynamic Loading
-let galleryImages = [];
+// Photo Gallery - Dynamic Loading with Video Support
+let galleryItems = [];
 
-// List of image filenames in img/gallery folder
-// This array should be updated when adding/removing images
-const galleryImageFiles = [
-    'kolesnik_oleksandr.jpg',
-    '2.jpg',
-    '3.jpg',
-    '4.jpg',
-    '5.jpg',
-    '6.jpg',
+// List of media filenames in img/gallery folder
+// Supports images (jpg, jpeg, png, gif, webp) and videos (mp4, webm, ogg)
+const galleryMediaFiles = [
+    'kolesnik_oleksandr.jpeg',
+    '1.jpeg',
+    '2.jpeg',
+    '3.jpeg',
+    '4.jpeg',
+    '5.jpeg',
+    '6.jpeg',
     '7.jpg',
-    '8.jpg'
+    // 'Djin.mp4'
 ];
 
-// Load gallery images dynamically
+// Helper function to detect if file is a video
+function isVideoFile(filename) {
+    const videoExtensions = ['.mp4', '.webm', '.ogg', '.mov'];
+    return videoExtensions.some(ext => filename.toLowerCase().endsWith(ext));
+}
+
+// Load gallery media (images and videos) dynamically
 function loadGalleryImages() {
     const galleryGrid = document.getElementById('gallery-grid');
     if (!galleryGrid) return;
     
     // Clear existing content
     galleryGrid.innerHTML = '';
-    galleryImages = [];
+    galleryItems = [];
     
-    // Load images from the gallery folder
-    galleryImageFiles.forEach((filename, index) => {
-        const imagePath = `img/gallery/${filename}`;
-        const imageAlt = `Фото ${index + 1}`;
+    // Load media from the gallery folder
+    galleryMediaFiles.forEach((filename, index) => {
+        const mediaPath = `img/gallery/${filename}`;
+        const isVideo = isVideoFile(filename);
+        const mediaAlt = isVideo ? `Відео ${index + 1}` : `Фото ${index + 1}`;
         
-        // Add to galleryImages array
-        galleryImages.push({
-            url: imagePath,
-            alt: imageAlt
-        });
+        // Create gallery item link for GLightbox
+        const link = document.createElement('a');
+        link.href = mediaPath;
+        link.className = 'glightbox gallery-item';
+        link.setAttribute('data-gallery', 'hero-gallery');
         
-        // Create gallery item
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
-        galleryItem.onclick = () => openLightbox(index);
+        if (isVideo) {
+            // Video item
+            link.setAttribute('data-type', 'video');
+            
+            // Create video element for thumbnail
+            const video = document.createElement('video');
+            video.className = 'gallery-video-preview';
+            video.muted = true;
+            video.preload = 'metadata';
+            
+            const source = document.createElement('source');
+            source.src = mediaPath;
+            source.type = 'video/mp4';
+            video.appendChild(source);
+            
+            // Create play button overlay
+            const playOverlay = document.createElement('div');
+            playOverlay.className = 'video-play-overlay';
+            playOverlay.innerHTML = `
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.5)" stroke="white"></circle>
+                    <polygon points="10 8 16 12 10 16" fill="white"></polygon>
+                </svg>
+            `;
+            
+            link.appendChild(video);
+            link.appendChild(playOverlay);
+        } else {
+            // Image item
+            const img = document.createElement('img');
+            img.src = mediaPath;
+            img.alt = mediaAlt;
+            img.loading = 'lazy';
+            link.appendChild(img);
+        }
         
-        const img = document.createElement('img');
-        img.src = imagePath;
-        img.alt = imageAlt;
-        img.loading = 'lazy';
-        
-        galleryItem.appendChild(img);
-        galleryGrid.appendChild(galleryItem);
+        galleryGrid.appendChild(link);
     });
     
-    // Initialize slider after images are loaded
+    // Initialize GLightbox
+    initGLightbox();
+    
+    // Initialize slider after media is loaded
     initGallerySlider();
 }
 
-function openLightbox(index) {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightbox-image');
-    
-    if (galleryImages[index]) {
-        lightboxImage.src = galleryImages[index].url;
-        lightboxImage.alt = galleryImages[index].alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
+// Initialize GLightbox
+let lightboxInstance = null;
+
+function initGLightbox() {
+    // Destroy previous instance if exists
+    if (lightboxInstance) {
+        lightboxInstance.destroy();
     }
-}
-
-function closeLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-}
-
-// Close lightbox on background click
-document.addEventListener('DOMContentLoaded', function() {
-    const lightbox = document.getElementById('lightbox');
     
-    if (lightbox) {
-        lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) {
-                closeLightbox();
+    // Initialize GLightbox with configuration
+    lightboxInstance = GLightbox({
+        selector: '.glightbox',
+        touchNavigation: true,
+        loop: true,
+        autoplayVideos: false,
+        plyr: {
+            config: {
+                ratio: '16:9',
+                muted: false,
+                hideControls: true,
+                youtube: {
+                    noCookie: true,
+                    rel: 0,
+                    showinfo: 0,
+                    iv_load_policy: 3
+                },
+                vimeo: {
+                    byline: false,
+                    portrait: false,
+                    title: false,
+                    speed: true,
+                    transparent: false
+                }
             }
-        });
-    }
-    
-    // Close lightbox on Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeLightbox();
         }
     });
-});
-
-// Prevent image click from closing lightbox
-document.addEventListener('DOMContentLoaded', function() {
-    const lightboxImage = document.getElementById('lightbox-image');
-    
-    if (lightboxImage) {
-        lightboxImage.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-    }
-});
+}
 
 // Scroll to Top Button
 function scrollToTop() {
@@ -273,6 +320,14 @@ function handleSwipe() {
 // Initialize gallery and slider on page load
 document.addEventListener('DOMContentLoaded', function() {
     loadGalleryImages();
+    
+    // Load video metadata for thumbnails
+    setTimeout(() => {
+        const videos = document.querySelectorAll('.gallery-video-preview');
+        videos.forEach(video => {
+            video.currentTime = 1; // Seek to 1 second for thumbnail
+        });
+    }, 100);
 });
 
 // Reset slider on window resize

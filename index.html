@@ -8,13 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
 </head>
 <body>
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
         <!-- Background Image with Overlay -->
         <div class="hero-background">
-            <!-- <img src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1920&q=80" alt="Background"> -->
+            <img src="img/7.png" alt="Background">
             <div class="hero-overlay"></div>
         </div>
 
@@ -31,7 +33,7 @@
                         
                         <!-- Photo -->
                         <div class="hero-photo-card">
-                            <img src="img/kolesnik_oleksandr.jpg" alt="Герой України" class="hero-photo">
+                            <img src="img/kolesnik_oleksandr.jpeg" alt="Герой України" class="hero-photo">
                             <div class="hero-photo-badge">
                                 <div class="hero-badge-content">
                                     <div class="hero-badge-line"></div>
@@ -190,9 +192,20 @@
 
             <!-- Tabbed Content -->
             <div class="tabs">
+                <!-- Mobile Dropdown -->
+                <div class="tabs-dropdown">
+                    <select id="tab-select" class="tab-select">
+                        <option value="life">Біографія</option>
+                        <option value="military">Військовий шлях</option>
+                        <option value="awards">Нагороди</option>
+                    </select>
+                </div>
+                
+                <!-- Desktop Tabs -->
                 <div class="tabs-list">
                     <button class="tab-trigger active" data-tab="life">Біографія</button>
                     <button class="tab-trigger" data-tab="military">Військовий шлях</button>
+                    <button class="tab-trigger" data-tab="awards">Нагороди</button>
                 </div>
 
                 <div class="tab-content active" id="life">
@@ -240,6 +253,16 @@
                         </ul>
                     </div>
                 </div>
+
+                <div class="tab-content" id="awards">
+                    <div class="prose">
+                        <h3>Нагороджений</h3>
+                        <ul class="timeline">
+                            <li>Відзнакою міського голови Івано-Франківська "За честь і звитягу" (посмертно)</li>
+                            <li>Відзнакою міського голови Івано-Франківська "Почесний Громадянин міста" (посмертно)</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -274,16 +297,6 @@
             <div class="gallery-dots" id="gallery-dots"></div>
         </div>
 
-        <!-- Lightbox -->
-        <div id="lightbox" class="lightbox">
-            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрити">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <img id="lightbox-image" src="" alt="">
-        </div>
     </section>
 
     <!-- Tribute Cards Section -->
@@ -295,16 +308,16 @@
             <div class="tribute-grid">
                 <div class="tribute-card">
                     <div class="tribute-header">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Марина Коваленко" class="tribute-avatar">
+                        <!-- <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Марина Коваленко" class="tribute-avatar"> -->
                         <div>
-                            <h3 class="tribute-name">Марина Коваленко</h3>
-                            <p class="tribute-relation">Дружина</p>
+                            <h3 class="tribute-name">Валентина Колесник</h3>
+                            <p class="tribute-relation">Мати</p>
                         </div>
                     </div>
-                    <p class="tribute-message">"Ти завжди будеш у моєму серці. Твоя відвага та любов до України надихають мене кожного дня."</p>
+                    <p class="tribute-message">"Саша був добрим і чуйним, завжди допомагав своїм друзям і рідним. Завжди мав гарний настрій і посмішку на обличчі. Саша дуже  любив спілкуватися, в нього було багато друзів, навіть з незнайомими людьми знаходив спільну мову. Мав твердий характер , завжди досягав своєї мети. На роботі його цінували, бо мав "золоті руки", сумлінно виконував роботу . Саша активно займався спортом і був гордий своїми досягненнями."</p>
                 </div>
 
-                <div class="tribute-card">
+                <!-- <div class="tribute-card">
                     <div class="tribute-header">
                         <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Андрій Коваленко" class="tribute-avatar">
                         <div>
@@ -357,7 +370,7 @@
                         </div>
                     </div>
                     <p class="tribute-message">"Брате, ти врятував нам життя. Ми продовжимо боротьбу за вільну Україну у твоє ім'я."</p>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
@@ -386,6 +399,8 @@
         </svg>
     </button>
 
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
